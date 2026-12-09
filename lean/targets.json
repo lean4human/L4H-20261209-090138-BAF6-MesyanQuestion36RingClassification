@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090138-BAF6-MesyanQuestion36RingClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For which associative rings $R$ does the quantale $\\mathcal M(R)$ of additive submonoids have a two-sided multiplicative identity?\n\nEstablish the following classification for every $R$. There exists an additive submonoid $E$ such that $E\\cdot M=M=M\\cdot E$ for every additive submonoid $M$ if and only if at least one of the following holds.\n\n1. There exists $e\\in R$ with $ex=x=xe$ for every $x\\in R$.\n2. The additive group of $R$ is torsion, and for every prime $p$ there exists $e_p\\in R[p^\\infty]$ with $e_p x=x=xe_p$ for every $x\\in R[p^\\infty]$.",
+          "title": "Mesyan’s Question 36 on classifying associative rings with unital submonoid quantales",
+          "value": "The classification gives an internal criterion for a unit that must act on every additive submonoid. It identifies when identities in the prime-primary components are sufficient even for a ring with no global identity."
+        },
+        "zh": {
+          "statement": "哪些结合环 $R$ 的加法子幺半群量化格 $\\mathcal M(R)$ 具有双侧乘法单位元？\n\n证明下列分类对任意 $R$ 成立。存在一个加法子幺半群 $E$，使得对每个加法子幺半群 $M$ 都有 $E\\cdot M=M=M\\cdot E$，当且仅当以下两项中至少一项成立。\n\n1. 存在 $e\\in R$，使得对每个 $x\\in R$ 都有 $ex=x=xe$。\n2. $R$ 的加法群是挠群，且对每个素数 $p$，存在 $e_p\\in R[p^\\infty]$，使得对每个 $x\\in R[p^\\infty]$ 都有 $e_p x=x=xe_p$。",
+          "title": "Mesyan 第 36 题（加法子幺半群量化格有单位元的结合环分类）",
+          "value": "该分类以环的内部结构判定是否存在对所有加法子幺半群起单位元作用的子幺半群，并刻画了何时各素数主分量的单位元足以在没有全环单位元的环上产生量化格单位元。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zachary Mesyan"
+        ],
+        "locator": "arXiv:2611.31109v1, §9, Question 36, second sentence, p. 25 (classification for associative rings). §2.2, semiring and quantale conventions, p. 4. Definition 4 and Proposition 5, p. 5.",
+        "path": "README.md",
+        "prior_credit": "Zachary Mesyan posed Question 36. Proposition 5 in the same paper proves that a unital semiring has a unital submonoid quantale. The TrureTuring project proved the full equivalence for associative rings in D5.S3.Arith.ResidueRings.MesyanQuantaleClassification.product_unit_iff at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "6052e6b47af18e3b38baf4bfd98c8ca394e3372d",
+        "sha256": "388ceddd6f8797419dc20ea2ba2f3a7c501b8836a8148e4709b3dc3da11a66c8"
+      },
+      "state": "preparing",
+      "target_digest": "b4b531ccebc491d9e917022a19a889a98735de3bcd6d41b47ae3e02db094340f"
+    }
+  }
 }
