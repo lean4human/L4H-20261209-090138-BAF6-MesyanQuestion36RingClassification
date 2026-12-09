@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The ring $R$ is associative, possibly noncommutative, and may have a multiplicative identity. The zero ring is included.",
+      "id": "ring-domain",
+      "lean_fragment": "∀ (R : Type u) [NonUnitalRing R],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ring $R$ is associative, possibly noncommutative, and may have a multiplicative identity. The zero ring is included. For any additive submonoids $S,T$ of $R$, the product in Definition 4 is\n$$\nS\\cdot T=\\left\\{\\sum_{i=1}^{n}s_it_i\\ \\middle|\\ n\\ge 1,\\ s_i\\in S,\\ t_i\\in T\\right\\}.\n$$",
+      "id": "submonoid-product",
+      "lean_fragment": "E * M = M ∧ M * E = M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There exists an additive submonoid $E$ such that $E\\cdot M=M=M\\cdot E$ for every additive submonoid $M$",
+      "id": "quantale-identity",
+      "lean_fragment": "(∃ E : AddSubmonoid R, ∀ M : AddSubmonoid R, E * M = M ∧ M * E = M)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There exists $e\\in R$ with $ex=x=xe$ for every $x\\in R$.",
+      "id": "global-ring-identity",
+      "lean_fragment": "(∃ e : R, ∀ x : R, e * x = x ∧ x * e = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The torsion condition means that each element is killed by some positive integer.",
+      "id": "additive-torsion",
+      "lean_fragment": "(∀ a : R, 0 < addOrderOf a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The additive $p$-primary component is $R[p^\\infty]=\\{x\\in R\\mid p^k x=0\\text{ for some }k\\ge 0\\}$, with the inherited ring operations. Here $p^k x$ means repeated addition, and the exponent can depend on $x$. The torsion condition means that each element is killed by some positive integer. The zero ring and the zero primary component have $0$ as a two-sided identity.",
+      "id": "primary-identities",
+      "lean_fragment": "∀ p : Nat.Primes, ∃ e : R, (∃ j : ℕ, (p : ℕ) ^ j • e = 0) ∧\n            ∀ x : R, (∃ k : ℕ, (p : ℕ) ^ k • x = 0) → e * x = x ∧ x * e = x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Establish the following classification for every $R$. There exists an additive submonoid $E$ such that $E\\cdot M=M=M\\cdot E$ for every additive submonoid $M$ if and only if at least one of the following holds.\n\n1. There exists $e\\in R$ with $ex=x=xe$ for every $x\\in R$.\n2. The additive group of $R$ is torsion, and for every prime $p$ there exists $e_p\\in R[p^\\infty]$ with $e_p x=x=xe_p$ for every $x\\in R[p^\\infty]$.",
+      "id": "classification-equivalence",
+      "lean_fragment": "  ∀ (R : Type u) [NonUnitalRing R],\n    (∃ E : AddSubmonoid R, ∀ M : AddSubmonoid R, E * M = M ∧ M * E = M) ↔\n      (∃ e : R, ∀ x : R, e * x = x ∧ x * e = x) ∨\n        ((∀ a : R, 0 < addOrderOf a) ∧\n          ∀ p : Nat.Primes, ∃ e : R, (∃ j : ℕ, (p : ℕ) ^ j • e = 0) ∧\n            ∀ x : R, (∃ k : ℕ, (p : ℕ) ^ k • x = 0) → e * x = x ∧ x * e = x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6052e6b47af18e3b38baf4bfd98c8ca394e3372d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition gives a necessary and sufficient condition for all associative rings. In the torsion branch each prime-primary component has an identity that belongs to that component and acts on both sides.",
+      "credit": "Zachary Mesyan posed Question 36 in arXiv:2611.31109v1 and gave the unital sufficient case in Proposition 5. TrureTuring proved the associative-ring classification as product_unit_iff at 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Mesyan asks when the lattice of additive submonoids has its own two-sided multiplicative identity. The classification locates that property in the multiplicative identities of the ring and its additive primary components.",
+      "statement": "For which associative rings $R$ does the quantale $\\mathcal M(R)$ of additive submonoids have a two-sided multiplicative identity?\n\nEstablish the following classification for every $R$. There exists an additive submonoid $E$ such that $E\\cdot M=M=M\\cdot E$ for every additive submonoid $M$ if and only if at least one of the following holds.\n\n1. There exists $e\\in R$ with $ex=x=xe$ for every $x\\in R$.\n2. The additive group of $R$ is torsion, and for every prime $p$ there exists $e_p\\in R[p^\\infty]$ with $e_p x=x=xe_p$ for every $x\\in R[p^\\infty]$.",
+      "title": "Mesyan’s Question 36 on classifying associative rings with unital submonoid quantales"
+    },
+    "zh": {
+      "contribution": "Lean 命题给出任意结合环的充分必要条件。挠性分支要求每个素数主分量都有一个属于该分量并在左右两侧起作用的单位元。",
+      "credit": "Zachary Mesyan 在 arXiv:2611.31109v1 提出第 36 题，并在命题 5 证明有幺情形的充分性。TrureTuring 在提交 837f9c718ae0607cf45876459311ba4677717d22 中的 product_unit_iff 证明结合环的完整分类。",
+      "motivation": "Mesyan 询问加法子幺半群量化格何时有双侧乘法单位元。该分类用结合环自身的乘法单位元和加法主分量的单位元刻画这一性质。",
+      "statement": "哪些结合环 $R$ 的加法子幺半群量化格 $\\mathcal M(R)$ 具有双侧乘法单位元？\n\n证明下列分类对任意 $R$ 成立。存在一个加法子幺半群 $E$，使得对每个加法子幺半群 $M$ 都有 $E\\cdot M=M=M\\cdot E$，当且仅当以下两项中至少一项成立。\n\n1. 存在 $e\\in R$，使得对每个 $x\\in R$ 都有 $ex=x=xe$。\n2. $R$ 的加法群是挠群，且对每个素数 $p$，存在 $e_p\\in R[p^\\infty]$，使得对每个 $x\\in R[p^\\infty]$ 都有 $e_p x=x=xe_p$。",
+      "title": "Mesyan 第 36 题（加法子幺半群量化格有单位元的结合环分类）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090138-BAF6-MesyanQuestion36RingClassification",
+  "review_scope": {
+    "boundary_cases": "The zero ring is in scope and 0 gives both the global identity and the identity of every zero primary component. The source reserves the label unital semiring for the nonzero case. Natural exponents include zero and may vary with the element.",
+    "correspondence": {
+      "conclusion": "A single additive submonoid acts as a two-sided identity on all additive submonoids exactly when there is a global ring identity or the additive group is torsion and every prime-primary component has an internal two-sided identity.",
+      "correspondence": "The English manuscript, bilingual publication and frozen target agree on the domain, ordered product, shared two-sided quantale unit, and both alternatives of the biconditional, including the component membership of its local witnesses.",
+      "definitions": "Section 2.2 gives the ring and quantale conventions. Definition 4 gives positive finite sums of ordered products. The frozen primary component consists of elements each killed by some power of its prime.",
+      "hypotheses": "The domain is an arbitrary associative ring, with no assumption of commutativity, a global multiplicative identity, a fixed characteristic or nontriviality. The torsion condition belongs to the primary-component alternative.",
+      "reviewer": "site-review-4K30HyAqbrZg0FT4bIvSbvyzmzudvphgodKbOOp5tKI",
+      "scope": "The registered proposition answers the second sentence of Question 36 for associative rings, encompassing the unital case described in Proposition 5. The first sentence asks separately for a nonunital example. The second sentence also covers semirings outside the ring domain.",
+      "source_statement": "Mesyan, Quantales Arising From Rings, arXiv:2611.31109v1, §9, Question 36, second sentence, p. 25, asks for a classification of (semi)rings whose additive-submonoid quantale is unital. The frozen reading specifies the associative-ring classification."
+    },
+    "dependencies": "The source interpretation uses §2.2, Definition 4 and Proposition 5. Pointwise additive-submonoid multiplication, the prime subtype and additive order come from the three frozen Mathlib imports. The proposed proof invokes the pinned TrureTuring product_unit_iff.",
+    "domains": "Universally quantified NonUnitalRing structures have associative multiplication and an additive commutative group. E and M range over all additive submonoids, and p ranges over natural primes.",
+    "nonvacuity": "The integers realize the global-unit branch and contain elements of infinite additive order. The finite-support direct sum of prime fields realizes the primary branch and has a quantale unit despite lacking a global ring identity. The nonzero zero-multiplication ring on the additive integers has neither type of unit.",
+    "preparer": "site-publication-6052e6b47af18e3b38baf4bfd98c8ca394e3372d",
+    "reviewer": "site-review-4K30HyAqbrZg0FT4bIvSbvyzmzudvphgodKbOOp5tKI",
+    "source_sha256": "388ceddd6f8797419dc20ea2ba2f3a7c501b8836a8148e4709b3dc3da11a66c8",
+    "target_digest": "b4b531ccebc491d9e917022a19a889a98735de3bcd6d41b47ae3e02db094340f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zachary Mesyan"
+    ],
+    "locator": "arXiv:2611.31109v1, §9, Question 36, second sentence, p. 25 (classification for associative rings). §2.2, semiring and quantale conventions, p. 4. Definition 4 and Proposition 5, p. 5.",
+    "path": "README.md",
+    "prior_credit": "Zachary Mesyan posed Question 36. Proposition 5 in the same paper proves that a unital semiring has a unital submonoid quantale. The TrureTuring project proved the full equivalence for associative rings in D5.S3.Arith.ResidueRings.MesyanQuantaleClassification.product_unit_iff at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "6052e6b47af18e3b38baf4bfd98c8ca394e3372d",
+    "sha256": "388ceddd6f8797419dc20ea2ba2f3a7c501b8836a8148e4709b3dc3da11a66c8"
+  },
+  "source_digest": "388ceddd6f8797419dc20ea2ba2f3a7c501b8836a8148e4709b3dc3da11a66c8",
+  "sources": {
+    "README.md": {
+      "sha256": "388ceddd6f8797419dc20ea2ba2f3a7c501b8836a8148e4709b3dc3da11a66c8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Ring.Submonoid.Pointwise\nimport Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.GroupTheory.OrderOfElement\n\nopen scoped Pointwise\n\nuniverse u\n\n/-- The classification in Mesyan's Question 36 for associative rings. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type u) [NonUnitalRing R],\n    (∃ E : AddSubmonoid R, ∀ M : AddSubmonoid R, E * M = M ∧ M * E = M) ↔\n      (∃ e : R, ∀ x : R, e * x = x ∧ x * e = x) ∨\n        ((∀ a : R, 0 < addOrderOf a) ∧\n          ∀ p : Nat.Primes, ∃ e : R, (∃ j : ℕ, (p : ℕ) ^ j • e = 0) ∧\n            ∀ x : R, (∃ k : ℕ, (p : ℕ) ^ k • x = 0) → e * x = x ∧ x * e = x)\n",
+    "state": "preparing",
+    "target_digest": "b4b531ccebc491d9e917022a19a889a98735de3bcd6d41b47ae3e02db094340f"
+  },
+  "target_id": "proposition"
+}
