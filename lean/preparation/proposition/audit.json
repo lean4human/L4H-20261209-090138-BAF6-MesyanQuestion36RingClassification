@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero ring is admitted by NonUnitalRing. Its zero element satisfies both multiplicative identity equations.",
+      "clause": "ring-domain",
+      "conclusion": "The classification applies to every ring with these axioms, including rings with noncommutative multiplication.",
+      "definitions": "NonUnitalRing gives a commutative additive group, associative multiplication, distributivity and absorbing zero. These are the ring axioms of §2.2.",
+      "dependencies": "The correspondence uses the ring and semiring conventions in arXiv v1 §2.2, p. 4, and Mathlib's NonUnitalRing class.",
+      "hypotheses": "The structure supplies the ring operations and axioms. It allows rings with a multiplicative identity and rings without one.",
+      "nonvacuity": "The domain includes the integers, noncommutative matrix rings and nonzero rings without a multiplicative identity.",
+      "quantifiers": "The ring and its structure are universally quantified at the arbitrary universe level u.",
+      "scope_and_credit": "Mesyan posed Question 36 for (semi)rings. The registered classification is for its associative-ring domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive finite sums include zero as the one-term sum of 0·0. Closing under addition therefore gives the same set as the generated additive submonoid.",
+      "clause": "submonoid-product",
+      "conclusion": "Both products in the target are precisely the ordered products from Definition 4, so their equality to M is equality of the paper's additive submonoids.",
+      "definitions": "Definition 4 takes positive finite sums of ordered products. The pointwise Mul on AddSubmonoid generates exactly those sums by single products and addition.",
+      "dependencies": "Mathlib.Algebra.Ring.Submonoid.Pointwise gives mul_mem_mul, mul_induction_on and additive closure. Definition 4 on p. 5 fixes the ordered multiplication.",
+      "hypotheses": "An AddSubmonoid contains zero and is closed under addition. The ring multiplication distributes over addition and preserves zero in each argument.",
+      "nonvacuity": "For any s in S and t in T the one-term sum st belongs to S·T. In the integers the product of the additive submonoids of multiples of 2 and 3 is the submonoid of multiples of 6.",
+      "quantifiers": "Each submonoid may supply any factors in its indicated position, with an arbitrary positive finite number of ordered products.",
+      "scope_and_credit": "Mesyan defines the product in Definition 4 and proves in Proposition 5 that it makes the submonoid lattice an algebraic quantale.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the zero ring the unique additive submonoid serves as E. Every ring also has the zero submonoid among the allowed tests M.",
+      "clause": "quantale-identity",
+      "conclusion": "The two equations assert left and right identity on the entire submonoid quantale. Equality is symmetric, so M * E = M expresses the second manuscript equality.",
+      "definitions": "The paper calls a quantale unital when its multiplication is a monoid. The two displayed equations make E its two-sided identity.",
+      "dependencies": "Section 2.2 gives the quantale unit convention. Definition 4 and Proposition 5 supply the operations and quantale laws.",
+      "hypotheses": "Every M is an additive submonoid of the same ring, so the obligation includes arbitrary additive submonoids and cyclic ones.",
+      "nonvacuity": "For R equal to the integers the natural multiples of 1 give a genuine E acting on every additive submonoid in both orders.",
+      "quantifiers": "One existential E is chosen for the whole ring before the universal choice of M. The same E serves both multiplication orders.",
+      "scope_and_credit": "This is the property in Mesyan's Question 36. The preceding Proposition 5 establishes it for rings with a nonzero multiplicative identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equations admit e = 0 precisely in the zero ring. The ordinary nonzero unital case agrees with the paper's unital-semiring convention.",
+      "clause": "global-ring-identity",
+      "conclusion": "The disjunct identifies the global-identity case. The natural multiples of e form a two-sided identity for the submonoid product.",
+      "definitions": "The conjunction gives the two defining equations for a multiplicative identity in R, even though the class has no distinguished identity operation.",
+      "dependencies": "Mesyan's Proposition 5 gives the natural multiples construction for the nonzero unital case. In the zero ring every operation is zero.",
+      "hypotheses": "This disjunct applies to any ring carrying the stated witness, independently of the additive orders of its elements.",
+      "nonvacuity": "The integers satisfy this branch through e = 1 and have an element of infinite additive order, so the first branch has its own scope.",
+      "quantifiers": "A single element e is chosen in R before the universal choice of x. It works for every x and on both sides.",
+      "scope_and_credit": "Mesyan supplies the unital sufficiency in Proposition 5. The frozen classification includes it as one alternative in the equivalence proved by TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero has additive order one. Elementwise finite order allows infinite rings and imposes no uniform exponent.",
+      "clause": "additive-torsion",
+      "conclusion": "The formulation makes the entire additive group torsion in the primary-component branch and permits the global-identity branch for rings of infinite additive order.",
+      "definitions": "Mathlib uses additive order zero for elements of infinite order. A positive additive order is itself an annihilator and records finite order.",
+      "dependencies": "Mathlib.GroupTheory.OrderOfElement supplies addOrderOf and the finite additive order characterization. This expresses the positive annihilators described in the manuscript.",
+      "hypotheses": "The additive structure is an abelian group. Torsion is the first conjunct of the second alternative, so it is used together with the primary identities.",
+      "nonvacuity": "In the direct sum of the prime fields over all primes, each element has finite support and finite additive order, with no common positive annihilator for the whole ring.",
+      "quantifiers": "Every a has positive additive order, which means that for each a there exists a positive annihilating integer that may depend on a.",
+      "scope_and_credit": "Additive torsion is a condition in the TrureTuring classification answering the question posed by Mesyan. It appears in the frozen manuscript as part of that classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero is permitted and kills only the zero element. For a zero component e = 0 works, even when other components are nonzero.",
+      "clause": "primary-identities",
+      "conclusion": "The witness belongs to the component and acts as a left and right identity on all of it. Both conditions are required for each prime.",
+      "definitions": "Nat.Primes ranges over natural primes, and natural scalar multiplication by p to a power is repeated addition. A primary component is the set of elements killed by some such power.",
+      "dependencies": "Mathlib.Data.Nat.Prime.Defs supplies the prime subtype. The frozen formula uses natural powers and additive scalar multiplication for component membership.",
+      "hypotheses": "The second branch assumes additive torsion. Distributivity shows that p^k killing x also makes it kill ax and xa for any a, so products in the primary component inherit the ring operation.",
+      "nonvacuity": "In the direct sum of prime fields with coordinatewise multiplication, the copy of 1 in the p-coordinate is the internal identity for the p-primary component.",
+      "quantifiers": "For each prime p there is one e in its additive primary component. Its annihilating exponent is independent of the exponent witnessing membership for each x.",
+      "scope_and_credit": "The p-primary criterion belongs to TrureTuring's answer for associative rings. The original source question asks for a classification without specifying that criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero ring satisfies the criterion through its identity 0. A prime field has a global identity and also satisfies the torsion and primary unit conditions.",
+      "clause": "classification-equivalence",
+      "conclusion": "The biconditional asserts both necessity and sufficiency. The inclusive disjunction permits the two alternatives to hold simultaneously.",
+      "definitions": "The left side is a unit on additive submonoids, and the alternatives describe a global ring unit or additive torsion with internal prime-primary units.",
+      "dependencies": "Proposition 5 supplies the unital instance. TrureTuring's pinned product_unit_iff proves both implications of the full registered ring criterion.",
+      "hypotheses": "The first branch may hold whether or not the additive group is torsion. The second requires both additive torsion and a unit for each primary component.",
+      "nonvacuity": "The direct sum of prime fields realizes the second branch without a global identity. The integers realize the first branch with infinite additive order.",
+      "quantifiers": "The equivalence holds for each associative ring. The existential and universal quantifiers in each of its conditions keep the order stated in the manuscript.",
+      "scope_and_credit": "Question 36 is attributed to Zachary Mesyan. The precise ring equivalence formalizes TrureTuring's answer to its classification clause for associative rings.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fe511871a49fbc823f5daf5f9def72ff44e2b59bbbf03a54a80917d6e11d04a3",
+  "repository": "lean4human/L4H-20261209-090138-BAF6-MesyanQuestion36RingClassification",
+  "reviewer_operation": "site-review-4K30HyAqbrZg0FT4bIvSbvyzmzudvphgodKbOOp5tKI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 36 on p. 25 asks both for an example and for a classification. The frozen target records the classification for associative rings, using the §2.2 ring and quantale conventions and Definition 4's ordered product. Proposition 5 already gives the nonzero unital case, so including it as the first disjunct and handling the zero ring directly yields the all-ring statement. Restricting the equivalence to nonzero rings without an identity leaves exactly the torsion and internal prime-primary identity criterion. The manuscript and Lean target agree on the shared two-sided quantale unit, the direction of both implications, the inclusive disjunction and the scopes of all witnesses. Mesyan is credited for the question and the unital sufficiency, and TrureTuring for the full ring equivalence.",
+  "source_digest": "388ceddd6f8797419dc20ea2ba2f3a7c501b8836a8148e4709b3dc3da11a66c8",
+  "target_id": "proposition"
+}
